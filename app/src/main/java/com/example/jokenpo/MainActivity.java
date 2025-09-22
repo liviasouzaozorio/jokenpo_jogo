@@ -12,6 +12,8 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import java.util.Random;
+
 public class MainActivity extends AppCompatActivity {
     TextView escolha, pontosJogador, pontosAdversario;
     String IA;
@@ -26,7 +28,18 @@ public class MainActivity extends AppCompatActivity {
         pontosAdversario = findViewById(R.id.pontosAdversario);
     }
     public void programarIA(){
-     IA = "Tesoura";
+        Random rand = new Random();
+        int opcao;
+        opcao = rand.nextInt(3);
+        if(opcao == 0){
+            IA = "Tesoura";
+        }
+        else if(opcao == 1){
+            IA = "Papel";
+        }
+        else{
+            IA = "Pedra";
+        }
     }
 
     public void clicarPedra(View view) {
@@ -46,8 +59,34 @@ public class MainActivity extends AppCompatActivity {
     }
 
     public void clicarPapel(View view) {
+        programarIA();
+        if(IA.equals("Tesoura")){
+            pontosJogador.setText("Jogador perdeu!");
+            pontosAdversario.setText("Adversário ganhou!");
+        }
+        if(IA.equals("Pedra")){
+            pontosJogador.setText("Jogador ganhou!");
+            pontosAdversario.setText("Adversário perdeu!");
+        }
+        if(IA.equals("Papel")){
+            pontosJogador.setText("Houve um empate!");
+            pontosAdversario.setText("Houve um empate!");
+        }
     }
 
     public void clicarTesoura(View view) {
+        programarIA();
+        if(IA.equals("Tesoura")){
+            pontosJogador.setText("Houve um empate!");
+            pontosAdversario.setText("Houve um empate!");
+        }
+        if(IA.equals("Pedra")){
+            pontosJogador.setText("Jogador perdeu!");
+            pontosAdversario.setText("Adversário ganhou!");
+        }
+        if(IA.equals("Papel")){
+            pontosJogador.setText("Jogador ganhou!");
+            pontosAdversario.setText("Adversário perdeu!");
+        }
     }
 }
